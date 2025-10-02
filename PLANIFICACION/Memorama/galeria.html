@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🧠 Memorama</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <nav class="header__menu">
+      <a class="header__menu__link" href="index.html">Inicio</a>
+      <a class="header__menu__link" href="#galeria">Galería</a>
+      <a class="header__menu__link" href="ranking.html">Ranking</a>
+    </nav>
+  </header>
+
+  <main id="inicio" class="main">
+    <section class="presentacion">
+      <h1 class="presentacion__titulo">Bienvenido a la Galería de Sistemas Operativos</h1>
+      <p class="presentacion__texto">
+        Explora información de diferentes sistemas operativos y conceptos relacionados. 
+        Aprende sobre su historia, evolución y características principales.
+      </p>
+    </section>
+  </main>
+
+  <section id="galeria" class="galeria"></section>
+
+  <footer id="contacto" class="footer">
+    <p></p>
+  </footer>
+
+  <script>
+    const cartasInfo = [
+      { src: "img/Android.png", titulo: "Android", descripcion: "Es un sistema operativo móvil desarrollado por Google que potencia una gran variedad de dispositivos, como smartphones y tables, y es la plataforma móvil más popular del mundo lanzado el 23 de septiembre de 2008." },
+      { src: "img/BlackBerry.png", titulo: "BlackBerry OS", descripcion: "Fue un sistema operativo móvil de código cerrado desarrollado por BlackBerry, antigua Research In Motion (RIM); para los dispositivos BlackBerry. El BlackBerry OS fue discontinuado después del lanzamiento del BlackBerry 10 en enero de 2013, continuando con el soporte de las versiones más antiguas hasta fines de 2013." },
+      { src: "img/FirefoxSO.jpg", titulo: "FireFoxSO", descripcion: "Firefox OS era un sistema operativo móvil de código abierto descontinuado por Mozilla, diseñado para smartphones, tabletas y otros dispositivos, que se basaba en tecnologías web como HTML5 y Javascript, utilizando el motor de renderizado Gecko del navegador Firefox." },
+      { src: "img/ChromeOS.jpeg", titulo: "Chrome OS", descripcion: "Es un sistema operativo desarrollado por Google que se basa en el navegador web Chrome y el código abierto ChromiumOS. Es un sistema operativo seguro y centrado en la nube que principalmente utiliza aplicaciones web, pero también soporta aplicaciones de Android, y se encuentra en dispositivos como los Cromebooks." },
+      { src: "img/Laptop.jpeg", titulo: "Laptop", descripcion: "Una laptop, también conocida como computadora portátil, es una computadora personal con todos sus componentes (pantalla, teclado, ratón o touchpad, y batería) integrados en un solo dispositivo compacto, lo que la hace móvil y útil para ser usada en cualquier lugar, ya sea para trabajar, estudiar o entretenerse, sin depender constantemente de una fuente de energía eléctrica." },
+      { src: "img/CuartaGen.jpeg", titulo: "Cuarta Generación", descripcion: "La cuarta generación (1980-1990): computadoras personales. En la creación de los circuitos LSI (Integración a Grande Escala), chips que contienen miles de transistores en un centímetro cuadrado de silicón, la era de la computadora personal vio sus inicios." },
+      { src: "img/DispositivosMv.jpeg", titulo: "Dispositivos Móviles", descripcion: "Son aparatos electrónicos portátiles, compactos y fáciles de transportar, diseñados para realizar múltiples funciones, como comunicación, acceso a internet y computación, mientras el usuario está en movimiento. Incluyen elementos como pantallas táctiles, teclados y opciones de entrada/salida de datos, además de conectividad inalámbrica (como Wi-Fi y 5G) para acceder a redes, datos y aplicaciones." },
+      { src: "img/Brave.jpeg", titulo: "Brave", descripcion: "Brave es un navegador web y conjunto de servicios digitales que prioriza la privacidad del usuario y el rendimiento al bloquear anuncios y rastreadores de forma predeterminada." },
+      { src: "img/HarmonyOS.jpeg", titulo: "HarmonyOS", descripcion: "Es el sistema operativo distribuido desarrollado por Huawei para una variedad de dispositivos inteligentes, desde teléfonos hasta electrodomésticos y automóviles." },
+      { src: "img/Debian.png", titulo: "Debian", descripcion: "Debian es un sistema operativo libre y de código abierto, basado en el kernel de Linux y el proyecto GNU, que se caracteriza por su gran estabilidad, seguridad y compromiso con el software libre." },
+      { src: "img/IBM.png", titulo: "IBM", descripcion: "Es un sistema operativo totalmente integrado, lo que significa que la base de datos, el middleware, la seguridad, el tiempo de ejecución y el hipervisor están integrados en la pila y se licencian como una única solución." },
+      { src: "img/Kali.jpeg", titulo: "Kali Linux", descripcion: "Kali Linux es una distribución de Linux, derivada de Debian, diseñada para pruebas de penetración, auditorías de seguridad, y análisis forense digital." },
+      { src: "img/ios.png", titulo: "iOS", descripcion: "Es un sistema operativo móvil desarrollado por Apple para sus dispositivos electrónicos como iPhone, iPad y iPod Touch, que se caracteriza por una interfaz intuitiva basada en la manipulación directa y gestos táctiles, como pellizcar y deslizar." },
+      { src: "img/Bing.jpeg", titulo: "Bing", descripcion: "Bing es un motor de búsqueda y un asistente de inteligencia artificial (IA) desarrollado por Microsoft. Sirve para encontrar información en Internet, como imágenes, mapas y noticias, pero también permite a los usuarios realizar tareas específicas y obtener respuestas conversacionales a través de su tecnología de IA avanzada, que incluye a Copilot." },
+      { src: "img/KaiOS.jpeg", titulo: "KaiOS", descripcion: "Sistema operativo móvil para teléfonos básicos diseñado para ofrecer acceso a internet y aplicaciones web en dispositivos de bajo coste y consumo eficiente. " },
+      { src: "img/Fedora.jpeg", titulo: "Fedora", descripcion: "Fedora es un sistema operativo basado en Linux, desarrollado por la comunidad del Proyecto Fedora que proporciona acceso a software libre y de código abierto, siendo la Fedora Workstation la edición principal para usuarios de escritorio." },
+      { src: "img/Linux.jpeg", titulo: "Linux", descripcion: "Es un sistema operativo de código abierto, creado en 1991 por Linus Torvalds, que funciona como una alternativa a sistemas como Windows y macOS. A diferencia de otros SO, su código fuente está libremente disponible para ser modificado y distribuido, lo que ha llevado a la creación de diversas versiones llamadas distribuciones." },
+      { src: "img/MacOs.jpeg", titulo: "macOS", descripcion: "Es el sistema operativo gráfico creado por Apple para sus computadoras Mac, el cual funciona como el cerebro del ordenador, permitiendo realizar tareas como navegar, trabajar, jugar y usar aplicaciones, gracias a su diseño intuitivo, estabilidad, seguridad y la integración con otros dispositivos de Apple." },
+      { src: "img/Virus.jpeg", titulo: "Virus", descripcion: "Un virus en un sistema operativo (SO) es un tipo de malware (software malicioso) que se incrusta en archivos y programas, replicándose y propagándose a otros sistemas para causar daños como la pérdida de información, la alteración de archivos y la interrupción del funcionamiento normal del dispositivo." },
+      { src: "img/Microsoft.png", titulo: "Microsoft", descripcion: "Ofrece diversos sistemas operativos (SO), el principal y más conocido es Microsoft Windows, una familia de software que gestiona ordenadores, laptops, tablets y otros dispositivos, actuando como intermediario entre el usuario y el hardware." },
+      { src: "img/Windows98.jpeg", titulo: "Windows98", descripcion: "Carecen de protecciones y privilegios al entrar a rutinas que manejan diferentes aspectos de los recursos de la computadora, como memoria, disco, etc. Generalmente están hechos a medida, por lo que son eficientes y rápidos en su ejecución y gestión, pero por lo mismo carecen de flexibilidad para soportar diferentes ambientes de trabajo o tipos de aplicaciones." },
+      { src: "img/MSDOS.jpeg", titulo: "MS-DOS", descripcion: "Es un sistema operativo de línea de comandos desarrollado por Microsoft, lanzado en 1981, que fue el sistema operativo principal de las computadoras personales (PC) hasta 1995. Su funcionamiento se basa en la escritura de comandos por teclado para realizar tareas como administrar archivos, configurar el sistema y ejecutar programas." },
+      { src: "img/MandrivaOS.png", titulo: "Mandriva OS", descripcion: "Mandriva fue una distribución de Linux, una distribución de código abierto basada en el núcleo Linux, creada en Francia con el objetivo de ser fácil de usar tanto para principiantes como para usuarios avanzados" },
+      { src: "img/palmOS.jpeg", titulo: "PalmOS", descripcion: "Palm OS era un sistema operativo móvil no libre y propietario, diseñado por Palm Computing en 1996 para sus PDAs, que luego se implementó en una variedad de dispositivos como smartphones y consolas portátiles." },
+      { src: "img/FreeBSD.jpeg", titulo: "FreeBSD", descripcion: "FreeBSD es un sistema operativo libre, de código abierto y tipo Unix, derivado de la Berkeley Software Distribution (BSD) y conocido por su estabilidad, seguridad y rendimiento, siendo una opción popular para servidores, ordenadores de escritorio, plataformas embebidas y como base para otros sistemas." },
+      { src: "img/Edge.jpeg", titulo: "Microsoft Edge", descripcion: "Microsoft Edge es un navegador web gratuito, rápido y seguro que utiliza inteligencia artificial (IA) para mejorar la experiencia de navegación, ofreciendo funciones como Copilot para la búsqueda asistida y la creación de contenido, herramientas para organizar pestañas y la protección contra amenazas en línea." },
+      { src: "img/Ubuntu.png", titulo: "Ubuntu OS", descripcion: "Ubuntu es un sistema operativo libre, gratuito y de código abierto, basado en el kernel de Linux y desarrollado por Canonical Ltd. Se caracteriza por ser fácil de usar, seguro y estable, ofreciendo una interfaz gráfica amigable para computadoras de escritorio, servidores e incluso dispositivos IoT." },
+      { src: "img/Solaris.jpeg", titulo: "Solaris", descripcion: "Solaris es un sistema operativo de tipo Unix desarrollado desde 1992 inicialmente por Sun Microsystems y actualmente propiedad de Oracle Corporation tras la adquisición de Sun por parte de esta." },
+      { src: "img/OpenSUSE.jpeg", titulo: "Open SUSE", descripcion: "OpenSUSE es una distribución de Linux de código abierto, gratuita y colaborativa, creada por el proyecto open SUSE con el apoyo de SUSE. Es un sistema operativo completo y seguro, ideal para usuarios de software libre, empresas y desarrolladores, que pueden usarlo para navegar, trabajar, crear contenido y más." },
+      { src: "img/Windows.jpeg", titulo: "Windows", descripcion: "Windows es el nombre de una familia de distribuciones de software y sistemas operativos para PC, servidores, sistemas, empotrados y anteriormente teléfonos inteligentes desarrollados y vendidos por Microsoft desde 1985 y disponibles para múltiples arquitecturas, tales como x86, x86-64 (64) y ARM." },
+      { src: "img/Windows11.jpeg", titulo: "Windows 11", descripcion: "Windows 11 es la última versión del sistema operativo de Microsoft, diseñada para ofrecer una experiencia moderna y fácil de usar. Con una interfaz elegante, un rendimiento mejorado y nuevas características, Windows 11 tiene como objetivo mejorar la productividad y el disfrute de los usuarios." },
+      { src: "img/WindowsPhone.png", titulo: "Windows Phone", descripcion: "Windows Phone fue un sistema operativo móvil ya descontinuado actualmente, desarrollado por Microsoft como sucesor de Windows Mobile. A diferencia de su predecesor fue enfocado en el mercado de consumo en lugar del mercado empresarial. Con Windows Phone, Microsoft ofreció una nueva interfaz de usuario que integró varios de sus servicios activos. Compitió directamente contra Android de Google y iOS de Apple, con resultados poco alentadores. " }
+    ];
+
+    const galeria = document.getElementById("galeria");
+
+    cartasInfo.forEach(carta => {
+      const card = document.createElement("div");
+      card.className = "carta-galeria";
+      card.innerHTML = `
+        <img src="${carta.src}" alt="${carta.titulo}" class="carta-img-galeria">
+        <div class="carta-texto">
+          <h3>${carta.titulo}</h3>
+          <p>${carta.descripcion}</p>
+        </div>
+      `;
+      galeria.appendChild(card);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algoritmo FCFS - Planificación de Procesos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <ul>
+                <li><a href="../Menu/index.html">Menú</a></li>
+                <li><a href="../FCFS/index.html">FCFS</a></li>
+                <li><a href="../SJF/index.html">SJF</a></li>
+                <li><a href="../RR/index.html">Round-Robin</a></li>
+                <li><a href="../Memorama/index.html">Memorama</a></li>  
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h1>Algoritmo FCFS - Planificación de Procesos</h1>
+        
+        <div class="input-section">
+            <div class="input-group">
+                <label>Proceso</label>
+                <input type="text" id="proceso" placeholder="">
+            </div>
+            <div class="input-group">
+                <label>ILL</label>
+                <input type="number" id="ill" placeholder="">
+            </div>
+            <div class="input-group">
+                <label>TEXC</label>
+                <input type="number" id="texc" placeholder="">
+            </div>
+            <button onclick="agregar()">Agregar</button>
+            <button onclick="borrar()">Borrar</button>
+            <button onclick="graficar()">Graficar</button>
+            <button onclick="location.href='../Menu/index.html'">Regresar</button>
+        </div>
+
+        <div class="button-row">
+            <div class="results">
+                <span id="promedioT">Promedio T: 0.00</span>
+                <span id="promedioE">Promedio E: 0.00</span>
+            </div>
+            <button onclick="calcular()">Calcular F.C.F.S.</button>
+            <button onclick="limpiar()">Limpiar Todo</button>
+        </div>
+
+        <table id="tabla">
+            <thead>
+                <tr>
+                    <th>Proceso</th>
+                    <th>ILL</th>
+                    <th>TEXC</th>
+                    <th>IF</th>
+                    <th>T</th>
+                    <th>E</th>
+                </tr>
+            </thead>
+            <tbody id="tbody">
+            </tbody>
+        </table>
+
+        <div id="grafica" style="display: none;"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

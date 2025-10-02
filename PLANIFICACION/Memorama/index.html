@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🧠 Memorama</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <nav class="header__menu">
+      <a class="header__menu__link" href="index.html">Inicio</a>
+      <a class="header__menu__link" href="galeria.html">Galeria</a>
+      <a class="header__menu__link" href="ranking.html">Ranking</a>
+      <a class="header__menu__link" href="../Menu/index.html">Algoritmos de Planificacion</a></li>
+    </nav>
+  </header>
+
+  <!-- Pantalla de Menú -->
+  <main class="pantalla activa" id="menu">
+    <section class="presentacion__contenido">
+      <h1 class="presentacion__contenido__titulo">
+        ¡Pon a prueba tu memoria con
+        <strong class="titulo-destaque">el Memorama!</strong>
+      </h1>
+      <p class="presentacion__contenido__texto">
+        Encuentra las <strong>32 parejas</strong> antes de que se acabe el tiempo y demuestra tu habilidad mental.
+      </p>
+      <h2 class="presentacion__enlaces__subtitulo">Selecciona la dificultad:</h2>
+      <div class="presentacion__enlaces">
+        <button class="presentacion__enlaces__link" onclick="iniciarJuego('facil')">Fácil</button>
+        <button class="presentacion__enlaces__link" onclick="iniciarJuego('medio')">Medio</button>
+        <button class="presentacion__enlaces__link" onclick="iniciarJuego('dificil')">Difícil</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pantalla de Juego -->
+  <div id="juego" class="pantalla">
+    <div id="info" class="info">
+      <span id="tiempo">⏳ Tiempo: 0:00</span>
+      <span id="puntos">⭐ Puntuación: 0</span>
+      <span id="parejas">❤️ Parejas: 0 / 32</span>
+      <button class="boton-secundario" onclick="volverMenu()">Menú</button>
+    </div>
+    <div id="tablero"></div>
+  </div>
+
+  <!-- Pantalla de Derrota -->
+  <div id="gameOver" class="pantalla">
+    <h1 class="titulo-destaque">⏰ ¡Tiempo Agotado!</h1>
+    <p>Puntuación Final: <span id="puntosFinal">0</span></p>
+    <p>Parejas encontradas: <span id="parejasFinal">0</span> / 32</p>
+    <div class="presentacion__enlaces">
+      <button class="presentacion__enlaces__link" onclick="reintentar()">Intentar de Nuevo</button>
+      <button class="presentacion__enlaces__link" onclick="volverMenu()">Cambiar Dificultad</button>
+    </div>
+  </div>
+
+  <!-- Pantalla de Victoria -->
+  <div id="victoria" class="pantalla">
+    <h1 class="titulo-destaque">🎉 ¡Victoria!</h1>
+    <p>Puntuación Final: <span id="puntosVictoria">0</span></p>
+    <p>Tiempo restante: <span id="tiempoVictoria">0:00</span></p>
+    <div class="presentacion__enlaces">
+      <button class="presentacion__enlaces__link" onclick="reintentar()">Jugar de Nuevo</button>
+      <button class="presentacion__enlaces__link" onclick="volverMenu()">Cambiar Dificultad</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

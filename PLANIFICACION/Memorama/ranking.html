@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🏆 Ranking Memorama</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <nav class="header__menu">
+      <a class="header__menu__link" href="index.html">Inicio</a>
+      <a class="header__menu__link" href="galeria.html">Galeria</a>
+    </nav>
+  </header>
+
+  <main class="pantalla activa" id="ranking">
+    <section class="presentacion__contenido">
+      <h1 class="presentacion__contenido__titulo">🏆 Ranking de Jugadores</h1>
+      <p class="presentacion__contenido__texto">Dificultad, Nombre y Puntos obtenidos.</p>
+
+      <table id="tablaRanking" style="margin:auto; border-collapse: collapse; width: 80%;">
+        <thead>
+          <tr>
+            <th style="border:1px solid var(--color-secundario); padding:10px;">Posición</th>
+            <th style="border:1px solid var(--color-secundario); padding:10px;">Nombre</th>
+            <th style="border:1px solid var(--color-secundario); padding:10px;">Dificultad</th>
+            <th style="border:1px solid var(--color-secundario); padding:10px;">Puntos</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <div class="presentacion__enlaces" style="margin-top: 20px;">
+        <button class="presentacion__enlaces__link" onclick="volverAlMenu()">Volver al Menú</button>
+        <button class="presentacion__enlaces__link" onclick="resetRanking()">Borrar Ranking</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function cargarRanking() {
+      let ranking = JSON.parse(localStorage.getItem("ranking")) || [];
+
+      // Si está vacío, agregamos bots
+      if (ranking.length === 0) {
+        ranking.push({ nombre: "Bill Gates", dificultad: "dificil", puntos: 800 });
+        ranking.push({ nombre: "Steve Jobs", dificultad: "medio", puntos: 600 });
+        ranking.push({ nombre: "Linus Torvalds", dificultad: "facil", puntos: 500 });
+        localStorage.setItem("ranking", JSON.stringify(ranking));
+      }
+
+      // Ordenar por puntos descendente
+      ranking.sort((a, b) => b.puntos - a.puntos);
+
+      const tbody = document.querySelector("#tablaRanking tbody");
+      tbody.innerHTML = ""; // limpiar tabla
+      ranking.forEach((p, i) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td style="border:1px solid var(--color-secundario); padding:10px;">${i + 1}</td>
+          <td style="border:1px solid var(--color-secundario); padding:10px;">${p.nombre}</td>
+          <td style="border:1px solid var(--color-secundario); padding:10px;">${p.dificultad}</td>
+          <td style="border:1px solid var(--color-secundario); padding:10px;">${p.puntos}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function volverAlMenu() {
+      window.location.href = "index.html";
+    }
+
+    function resetRanking() {
+      localStorage.removeItem("ranking");
+      alert("Ranking borrado. Recarga la página para ver los bots iniciales.");
+      cargarRanking();
+    }
+
+    // Cargar ranking al abrir la página
+    cargarRanking();
+  </script>
+</body>
+</html>
